@@ -68,6 +68,24 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-vis
 .table-status{margin-bottom:6px;color:#245f89;font-size:11px;font-weight:800}.table-note{padding:8px 10px;border-left:3px solid #e6b34d;border-radius:5px;background:#fff9ec;color:#66552f;font-size:12px;white-space:pre-wrap}.table-note+.table-note{margin-top:7px}.muted,.unavailable{color:#8997a5;font-size:11px}.archive-dash{display:inline-flex;align-items:center;min-height:28px;color:#367a5e;font-size:11px;font-weight:700}
 .table-open{display:flex;align-items:center;justify-content:center;min-height:39px;padding:8px 9px;border-radius:8px;text-decoration:none;text-align:center;font-size:11px;font-weight:800;line-height:1.35}.result-button{background:#e6f5ed;color:#176744;border:1px solid #cce9da}.folder-button{background:#edf4fa;color:#245c86;border:1px solid #dbe8f2}.table-open:hover{filter:brightness(.97)}.link-caption{display:block;margin:5px 0 9px;color:#8291a0;font-size:9px}
 .table-empty{text-align:center;padding:32px 15px!important;color:#7b8996}.empty-service{display:block;margin:13px auto 0;padding:10px 16px;border:0;border-radius:9px;background:#1769aa;color:#fff;font-size:11px;font-weight:800}
+/* Prominent reminder and archive cards */
+.history-alert{display:flex;align-items:center;gap:13px;margin-bottom:19px;padding:15px 17px;border:1px solid #f0d89b;border-left:4px solid #d99a24;border-radius:13px;background:linear-gradient(100deg,#fff9e9,#fffdf7);color:#74521b;box-shadow:0 4px 12px rgba(143,101,20,.055)}
+.history-alert-icon{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#ffefc8;color:#9a6814;font-size:18px}
+.history-alert p{font-size:13px;line-height:1.6;font-weight:650}.history-alert strong{font-weight:850;color:#684811}
+.records-group{margin-top:22px}.records-group-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:11px}.records-group-heading h3{font-size:14px;font-weight:850;color:#27445d}.records-group-heading p{font-size:10px;color:#8291a0}
+.archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.archive-card{position:relative;overflow:hidden;min-width:0;padding:17px;border:1px solid #d6e9df;border-radius:16px;background:linear-gradient(145deg,#fff 0%,#f7fcf9 100%);box-shadow:0 5px 16px rgba(25,105,73,.055);transition:transform .18s,box-shadow .18s,border-color .18s}
+.archive-card:hover{transform:translateY(-2px);border-color:#b6d9c6;box-shadow:0 10px 23px rgba(25,105,73,.09)}
+.archive-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.archive-card-icon{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#e4f4eb;color:#287650;font-size:19px}
+.archive-chip{padding:6px 9px;border-radius:20px;background:#e5f5ec;color:#23734f;font-size:9px;font-weight:900;letter-spacing:.06em}
+.archive-card h4{font-size:15px;line-height:1.45;font-weight:850;color:#214b38;overflow-wrap:anywhere}
+.archive-card-date{margin-top:5px;color:#819187;font-size:10px}
+.archive-card-description{margin-top:12px;color:#667d70;font-size:11px;line-height:1.55}
+.archive-card-actions{display:grid;grid-template-columns:1fr;gap:7px;margin-top:14px}.archive-card-actions .table-open{min-height:43px;background:#18734e;border:1px solid #18734e;color:#fff;font-size:11px}.archive-card-actions .table-open:hover{background:#125f40;filter:none}
+.archive-empty{padding:22px 16px;border:1px dashed #d8e6dd;border-radius:13px;background:#fbfdfb;color:#788b7f;text-align:center;font-size:11px;line-height:1.6}
+@media(max-width:850px){.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 @media(min-width:1100px){.service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){.wrapper{padding:18px 18px 36px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome-panel{padding:23px}.history-section{padding:20px}}
 @media(max-width:600px){
@@ -397,35 +415,59 @@ function getVisibleRecords(query = "", category = "all"){
 }
 function renderRiwayat(){
   document.getElementById("riwayatSlide").innerHTML = `
+    <div class="history-alert" role="note" aria-label="Informasi pemantauan pengajuan">
+      <span class="history-alert-icon" aria-hidden="true">🔔</span>
+      <p>Untuk mengetahui status pengajuan, silakan lihat secara berkala bagian <strong>Riwayat Pengajuan &amp; Arsip</strong>.</p>
+    </div>
     <div class="section-heading history-heading">
       <div>
         <div class="section-kicker">PEMANTAUAN</div>
         <h2 class="section-title">Riwayat Pengajuan &amp; Arsip</h2>
-        <p class="section-subtitle">Pantau perkembangan pengajuan dan buka berkas hasil yang sudah tersedia.</p>
+        <p class="section-subtitle">Pantau perkembangan pengajuan dan buka dokumen hasil yang sudah tersedia.</p>
       </div>
       <button class="refresh-button" onclick="refreshData()" id="refreshBtn"><span>↻</span> Perbarui</button>
     </div>
-    <div class="submission-notice" role="note"><span class="notice-icon" aria-hidden="true">i</span><p>Periksa catatan pada setiap pengajuan. Jika pengajuan telah selesai dan arsip tersedia, gunakan tombol <strong>Hasil</strong> untuk membuka berkas.</p></div>
     <div class="history-meta"><p class="result-count" id="recordCount" role="status"></p><span id="refreshStatus" role="status" class="refresh-status"></span></div>
-    <div class="table-wrap"><table class="records-table" aria-label="Daftar pengajuan dan arsip"><colgroup><col class="col-no"><col class="col-kind"><col class="col-note"><col class="col-folder"></colgroup><thead><tr><th scope="col">No</th><th scope="col">Layanan</th><th scope="col">Catatan / Status</th><th scope="col">Berkas</th></tr></thead><tbody id="recordRows"></tbody></table></div>`;
+
+    <section class="records-group" aria-labelledby="submissionGroupTitle">
+      <div class="records-group-heading"><h3 id="submissionGroupTitle">Pengajuan</h3><p>Status dan catatan dari pengajuan Anda</p></div>
+      <div class="table-wrap"><table class="records-table" aria-label="Daftar pengajuan"><colgroup><col class="col-no"><col class="col-kind"><col class="col-note"><col class="col-folder"></colgroup><thead><tr><th scope="col">No</th><th scope="col">Layanan</th><th scope="col">Catatan / Status</th><th scope="col">Berkas</th></tr></thead><tbody id="recordRows"></tbody></table></div>
+    </section>
+
+    <section class="records-group archive-group" aria-labelledby="archiveGroupTitle">
+      <div class="records-group-heading"><h3 id="archiveGroupTitle">Arsip &amp; Hasil Pengajuan</h3><p>Dokumen hasil yang siap dibuka</p></div>
+      <div id="archiveCards" class="archive-grid" aria-live="polite"></div>
+    </section>`;
   renderRecordRows();
 }
 function renderRecordRows(){
   const rows = getVisibleRecords();
-  document.getElementById("recordCount").textContent = rows.length + " data ditampilkan";
-  document.getElementById("recordRows").innerHTML = rows.length ? rows.map((item,index) => {
-    const typeLabel = item.archive ? "ARSIP" : "PENGAJUAN";
-    const notesHtml = item.archive
-      ? `<span class="archive-dash" aria-label="Catatan tidak diperlukan">Arsip tersedia</span>`
-      : `${item.status ? `<div class="table-status">${safeText(item.status)}</div>` : ""}${item.notes.length ? item.notes.map(([key,value]) => `<p class="table-note">${item.notes.length > 1 ? `<strong>${safeText(key)}: </strong>` : ""}${safeText(value)}</p>`).join("") : `<span class="muted">Belum ada catatan.</span>`}`;
-    const linksHtml = item.links.length ? item.links.map(link => `<a class="table-open ${item.archive ? "result-button" : "folder-button"}" href="${safeText(link.url)}" target="_blank" rel="noopener noreferrer" aria-label="${safeText((item.archive ? 'Hasil' : 'Buka Folder') + ': ' + item.title)}">${item.archive ? 'Buka Hasil ↗' : 'Buka Berkas ↗'}</a>${item.links.length > 1 ? `<span class="link-caption">${safeText(link.key)}</span>` : ""}`).join("") : `<span class="unavailable">Belum tersedia</span>`;
-    return `<tr class="${item.archive ? "archive-row" : "submission-row"}">
+  const submissions = rows.filter(item => !item.archive);
+  const archives = rows.filter(item => item.archive);
+  document.getElementById("recordCount").textContent = `${submissions.length} pengajuan · ${archives.length} arsip`;
+
+  document.getElementById("recordRows").innerHTML = submissions.length ? submissions.map((item,index) => {
+    const notesHtml = `${item.status ? `<div class="table-status">Status: ${safeText(item.status)}</div>` : ""}${item.notes.length ? item.notes.map(([key,value]) => `<p class="table-note">${item.notes.length > 1 ? `<strong>${safeText(key)}: </strong>` : ""}${safeText(value)}</p>`).join("") : `<span class="muted">Belum ada catatan.</span>`}`;
+    const linksHtml = item.links.length ? item.links.map(link => `<a class="table-open folder-button" href="${safeText(link.url)}" target="_blank" rel="noopener noreferrer" aria-label="Buka berkas: ${safeText(item.title)}">Buka Berkas ↗</a>${item.links.length > 1 ? `<span class="link-caption">${safeText(link.key)}</span>` : ""}`).join("") : `<span class="unavailable">Belum tersedia</span>`;
+    return `<tr class="submission-row">
       <td class="row-number" data-label="Nomor">${index+1}</td>
-      <td data-label="Layanan"><span class="record-type ${item.archive ? "archive-type" : "submission-type"}">${typeLabel}</span><div class="table-title">${safeText(item.title)}</div></td>
+      <td data-label="Layanan"><span class="record-type submission-type">PENGAJUAN</span><div class="table-title">${safeText(item.title)}</div></td>
       <td data-label="Catatan / Status">${notesHtml}</td>
       <td data-label="Berkas">${linksHtml}</td>
     </tr>`;
-  }).join("") : `<tr><td colspan="4" class="table-empty">Belum ada pengajuan atau arsip yang tercatat.<button class="empty-service" onclick="scrollToServices()">Lihat Layanan</button></td></tr>`;
+  }).join("") : `<tr><td colspan="4" class="table-empty">Belum ada pengajuan yang tercatat.</td></tr>`;
+
+  document.getElementById("archiveCards").innerHTML = archives.length ? archives.map(item => {
+    const dateLabel = item.date ? formatDate(item.date) : "";
+    const linksHtml = item.links.length ? item.links.map(link => `<a class="table-open result-button" href="${safeText(link.url)}" target="_blank" rel="noopener noreferrer" aria-label="Buka hasil arsip: ${safeText(item.title)}">Buka Hasil Dokumen ↗</a>${item.links.length > 1 ? `<span class="link-caption">${safeText(link.key)}</span>` : ""}`).join("") : `<span class="unavailable">Tautan dokumen belum tersedia.</span>`;
+    return `<article class="archive-card">
+      <div class="archive-card-top"><span class="archive-card-icon" aria-hidden="true">▤</span><span class="archive-chip">✓ ARSIP TERSEDIA</span></div>
+      <h4>${safeText(item.title)}</h4>
+      ${dateLabel ? `<p class="archive-card-date">${dateLabel}</p>` : ""}
+      <p class="archive-card-description">Dokumen hasil pengajuan tersedia untuk dibuka.</p>
+      <div class="archive-card-actions">${linksHtml}</div>
+    </article>`;
+  }).join("") : `<div class="archive-empty">Belum ada arsip yang tersedia. Dokumen hasil akan tampil di bagian ini setelah diterbitkan.</div>`;
 }
 function refreshData(){
   const nip = document.getElementById("nip").value.trim();
